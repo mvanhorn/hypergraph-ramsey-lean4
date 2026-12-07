@@ -3,12 +3,13 @@ version: "v0.4"
 project:
   name: "Pure-Kernel Hypergraph Ramsey Lower Bounds: R_5(6, 6) >= 87 and R_4(6, 6) >= 685"
   description: >-
-    Zero-dependency pure-kernel Lean 4 formalizations establishing the new five-uniform
-    hypergraph Ramsey lower bound R_5(6, 6) >= 87 via an AGL(1, 83) + 3 coloring on 86
-    vertices (improving Whetstone Math's Dec 4 2026 bound of 86 and Lysenstoen's Nov 18
-    2026 bound of 84) and the four-uniform lower bound R_4(6, 6) >= 685 via a full
-    PGL(2, 683)-invariant coloring on 684 vertices (matching Katsutoshi Hashimoto's Nov 23
-    2026 PSL(2, 683) bound with strictly stronger symmetry).
+    Zero-dependency pure-kernel Lean 4 formalizations establishing two hypergraph Ramsey
+    lower bounds: (1) R_5(6, 6) >= 87 via an AGL(1, 83) + 3 coloring on 86 vertices,
+    improving the named prior bounds of 84 (Lysenstoen, Nov 18 2026) and 86 (Whetstone
+    Math, Dec 4 2026) without claiming global priority; and (2) an independent proof of
+    R_4(6, 6) >= 685 via a full PGL(2, 683)-invariant coloring on 684 vertices, matching
+    Katsutoshi Hashimoto's Nov 23 2026 PSL(2, 683) bound with a strictly stronger
+    automorphism group.
   authors:
     - "Matt Van Horn"
   responsible_maintainers:
@@ -25,40 +26,53 @@ sources:
     authors:
       - "Matt Van Horn"
     id: "https://doi.org/10.5281/zenodo.24918814"
-    type: original-proof
+    type: preprint
     location: "https://zenodo.org/records/24918814"
-    relationship: other
-    note: "Companion preprint, explicit witnesses, and independent verifiers deposited on Zenodo (Concept DOI 10.5281/zenodo.24918813)."
+    relationship: formalizes
+    note: >-
+      Companion Zenodo deposit (Concept DOI 10.5281/zenodo.24918813) containing both
+      explicit witnesses and independent verifiers. Separately: (1) for five-uniform
+      hypergraphs, provides an AGL(1, 83) + 3 witness proving R_5(6, 6) >= 87 (improving
+      named bounds of 84 and 86; global priority not claimed); (2) for four-uniform
+      hypergraphs, provides an independent full PGL(2, 683) witness proving R_4(6, 6) >= 685
+      with strictly stronger symmetry than Hashimoto's PSL(2, 683) witness.
     license: "CC-BY-4.0"
     author_endorsement: participated
-  - title: "Lower bound R_5(6, 6) >= 86 via F_83 plus two fixed points"
-    authors:
-      - "Whetstone Math"
-    id: "https://doi.org/10.5281/zenodo.24835200"
-    type: paper
-    location: "https://hexagonmath.org/2612.00454v1"
-    relationship: background
-    note: "Prior world record R_5(6, 6) >= 86 strictly improved here to R_5(6, 6) >= 87."
-    license: unknown
-    author_endorsement: not-contacted
   - title: "Lower bound R_4(6, 6) >= 685 via PSL(2, 683)"
     authors:
       - "Katsutoshi Hashimoto"
     id: "https://doi.org/10.5281/zenodo.24474219"
-    type: paper
+    type: preprint
     location: "https://doi.org/10.5281/zenodo.24474219"
+    relationship: independently-proves
+    note: >-
+      Prior PSL(2, 683) proof of R_4(6, 6) >= 685 (Nov 23 2026). The four-uniform theorem
+      in this repository independently proves the same bound R_4(6, 6) >= 685 using a
+      distinct, newly found full PGL(2, 683)-invariant witness (strictly larger symmetry
+      group, 114 cross-ratio orbits instead of 228).
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Lower bound R_5(6, 6) >= 86 via F_83 plus two fixed points"
+    authors:
+      - "Whetstone Math"
+    id: "https://doi.org/10.5281/zenodo.24835200"
+    type: preprint
+    location: "https://hexagonmath.org/2612.00454v1"
     relationship: background
-    note: "Prior PSL(2, 683) proof of R_4(6, 6) >= 685; matched here with strictly stronger full PGL(2, 683) symmetry."
+    note: >-
+      Named prior bound R_5(6, 6) >= 86 (Dec 4 2026), improved here to R_5(6, 6) >= 87.
+      Global priority is not claimed (concurrent/later Zenodo deposit
+      10.5281/zenodo.24911662 on Dec 7 2026 reports R_5(6, 6) >= 89).
     license: unknown
     author_endorsement: not-contacted
   - title: "New lower bounds for six small hypergraph Ramsey numbers"
     authors:
       - "Christian Lysenstoen"
     id: "arXiv:2611.25143"
-    type: paper
+    type: preprint
     location: "https://arxiv.org/abs/2611.25143"
     relationship: background
-    note: "Established R_4(6, 6) >= 601 and R_5(6, 6) >= 84."
+    note: "Named prior bounds R_4(6, 6) >= 601 and R_5(6, 6) >= 84 (Nov 18 2026)."
     license: unknown
     author_endorsement: not-contacted
 
