@@ -1,4 +1,5 @@
 module
+import R566.Shard5
 
 public import R566.Defs
 
