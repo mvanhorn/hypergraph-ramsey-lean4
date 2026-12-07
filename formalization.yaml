@@ -11,7 +11,12 @@ project:
     2026 PSL(2, 683) bound with strictly stronger symmetry).
   authors:
     - "Matt Van Horn"
+  responsible_maintainers:
+    - name: "Matt Van Horn"
+      github: "mvanhorn"
   license: "Apache-2.0"
+
+classification:
   arxiv: ["math.CO"]
   msc2020: ["05D10"]
 
