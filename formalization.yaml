@@ -1,0 +1,112 @@
+version: "v0.4"
+
+project:
+  name: "Pure-Kernel Hypergraph Ramsey Lower Bounds: R_5(6, 6) >= 87 and R_4(6, 6) >= 685"
+  description: >-
+    Zero-dependency pure-kernel Lean 4 formalizations establishing the new five-uniform
+    hypergraph Ramsey lower bound R_5(6, 6) >= 87 via an AGL(1, 83) + 3 coloring on 86
+    vertices (improving Whetstone Math's Dec 4 2026 bound of 86 and Lysenstoen's Nov 18
+    2026 bound of 84) and the four-uniform lower bound R_4(6, 6) >= 685 via a full
+    PGL(2, 683)-invariant coloring on 684 vertices (matching Katsutoshi Hashimoto's Nov 23
+    2026 PSL(2, 683) bound with strictly stronger symmetry).
+  authors:
+    - "Matt Van Horn"
+  license: "Apache-2.0"
+  arxiv: ["math.CO"]
+  msc2020: ["05D10"]
+
+sources:
+  - title: "A Pure-Kernel Lean 4 Proof of R_5(6, 6) >= 87 and Stronger-Symmetry Formalization of R_4(6, 6) >= 685"
+    authors:
+      - "Matt Van Horn"
+    id: "https://doi.org/10.5281/zenodo.24918814"
+    type: original-proof
+    location: "https://zenodo.org/records/24918814"
+    relationship: other
+    note: "Companion preprint, explicit witnesses, and independent verifiers deposited on Zenodo (Concept DOI 10.5281/zenodo.24918813)."
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Lower bound R_5(6, 6) >= 86 via F_83 plus two fixed points"
+    authors:
+      - "Whetstone Math"
+    id: "https://doi.org/10.5281/zenodo.24835200"
+    type: paper
+    location: "https://hexagonmath.org/2612.00454v1"
+    relationship: background
+    note: "Prior world record R_5(6, 6) >= 86 strictly improved here to R_5(6, 6) >= 87."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Lower bound R_4(6, 6) >= 685 via PSL(2, 683)"
+    authors:
+      - "Katsutoshi Hashimoto"
+    id: "https://doi.org/10.5281/zenodo.24474219"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24474219"
+    relationship: background
+    note: "Prior PSL(2, 683) proof of R_4(6, 6) >= 685; matched here with strictly stronger full PGL(2, 683) symmetry."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "New lower bounds for six small hypergraph Ramsey numbers"
+    authors:
+      - "Christian Lysenstoen"
+    id: "arXiv:2611.25143"
+    type: paper
+    location: "https://arxiv.org/abs/2611.25143"
+    relationship: background
+    note: "Established R_4(6, 6) >= 601 and R_5(6, 6) >= 84."
+    license: unknown
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-28-000089"
+    relationship: independent
+    note: "David I. Goldstick's Lean 4 formalization of Lysenstoen's earlier bounds (601 and 84)."
+
+status:
+  scope: >-
+    Proves both R_5(6, 6) >= 87 (on Fin 86 with explicit S_5-symmetry) and
+    R_4(6, 6) >= 685 (on Fin 684 with explicit S_4-symmetry) directly in core Lean 4
+    with zero Mathlib or external dependencies, zero sorry in Solution, and zero
+    native_decide / Lean.ofReduceBool.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["gemini-4-neon"]
+      framework: "Antigravity"
+      tool_setup: "Custom C++17 PAWS+ILS CPU solver (AGL(1, 83) + 3), CUDA SWAR-PAWS GPU solver (PGL(2, 683)), and AI-assisted Lean 4 proof generation checked by lake build and lake env leanchecker."
+      cost:
+        wall_time: "~8 hours"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon local CPU + Google Colab L4/T4 GPUs"
+      prompting_notes: "Autonomous hypergraph Ramsey lower-bound search followed by zero-Mathlib sharded Nat-bitmask Lean 4 proof formalization."
+  spend_usd: "subscription-based"
+  notes: "Witness discovery and Lean 4 formalization were generated with AI assistance and independently checked via zero-dependency Python verifiers (with 3/3 planted-bug controls) and Lean 4 kernel checkers."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Matt Van Horn"
+  notes: "Challenge.lean states both theorems directly on Fin 86 and Fin 684 with explicit adjacent-transposition symmetry and pairwise-distinctness hypotheses; verified by zero-dependency Python verifiers and Lean 4 kernel checks."
+
+alignment:
+  namespace: "HypergraphRamsey"
+  statements:
+    - source: "Theorem 1 (R_5(6, 6) >= 87) in doi:10.5281/zenodo.24918814"
+      lean: "HypergraphRamsey.R5_6_6_ge_87"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement of a symmetric 2-coloring of 5-subsets of Fin 86 with no monochromatic K_6^(5)."
+    - source: "Theorem 2 (R_4(6, 6) >= 685) in doi:10.5281/zenodo.24918814"
+      lean: "HypergraphRamsey.R4_6_6_ge_685"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement of a symmetric 2-coloring of 4-subsets of Fin 684 with no monochromatic K_6^(4), proved via a PGL(2, 683)-invariant witness."
+
+acknowledgements: "Built with Lean 4 (no external packages) and verified with Palomar Comparator."

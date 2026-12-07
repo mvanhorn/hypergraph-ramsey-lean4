@@ -1,0 +1,17 @@
+name = "HypergraphRamsey"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "R566", "R466"]
+
+[[lean_lib]]
+name = "R566"
+
+[[lean_lib]]
+name = "R466"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
